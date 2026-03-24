@@ -1,0 +1,289 @@
+{
+  "info": {
+    "name": "Fintech Dashboard API",
+    "description": "Complete API collection for Fintech Training Invoice Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api/v1" },
+    { "key": "trainerToken", "value": "" },
+    { "key": "accountantToken", "value": "" },
+    { "key": "managerToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "invoiceId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "🔐 Auth",
+      "item": [
+        {
+          "name": "Register Trainer",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Ramesh Kumar\",\n  \"email\": \"ramesh@trainer.com\",\n  \"phone\": \"9876543210\",\n  \"password\": \"Trainer@123\",\n  \"panNumber\": \"ABCDE1234F\",\n  \"aadhaarNumber\": \"123456789012\",\n  \"isGstRegistered\": false,\n  \"addressLine1\": \"123, MG Road\",\n  \"city\": \"Hyderabad\",\n  \"state\": \"Telangana\",\n  \"pincode\": \"500001\",\n  \"bankAccountNumber\": \"1234567890123\",\n  \"bankName\": \"State Bank of India\",\n  \"bankBranch\": \"Hitech City\",\n  \"ifscCode\": \"SBIN0001234\",\n  \"accountHolderName\": \"Ramesh Kumar\",\n  \"preferredPaymentMode\": \"NEFT\",\n  \"tdsApplicable\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Login - Trainer",
+          "event": [{ "listen": "test", "script": { "exec": ["const r = pm.response.json(); if(r.data?.accessToken) pm.collectionVariables.set('trainerToken', r.data.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"ramesh@trainer.com\",\n  \"password\": \"Trainer@123\"\n}" }
+          }
+        },
+        {
+          "name": "Login - Accountant",
+          "event": [{ "listen": "test", "script": { "exec": ["const r = pm.response.json(); if(r.data?.accessToken) pm.collectionVariables.set('accountantToken', r.data.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"accountant@fintechdashboard.com\",\n  \"password\": \"Account@123456\"\n}" }
+          }
+        },
+        {
+          "name": "Login - Manager",
+          "event": [{ "listen": "test", "script": { "exec": ["const r = pm.response.json(); if(r.data?.accessToken) pm.collectionVariables.set('managerToken', r.data.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"manager@fintechdashboard.com\",\n  \"password\": \"Manager@123456\"\n}" }
+          }
+        },
+        {
+          "name": "Login - Admin",
+          "event": [{ "listen": "test", "script": { "exec": ["const r = pm.response.json(); if(r.data?.accessToken) pm.collectionVariables.set('adminToken', r.data.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@fintechdashboard.com\",\n  \"password\": \"Admin@123456\"\n}" }
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/forgot-password",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"ramesh@trainer.com\"\n}" }
+          }
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/reset-password",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"token\": \"<paste-token-from-email>\",\n  \"newPassword\": \"NewTrainer@456\"\n}" }
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/profile",
+            "header": [{ "key": "Authorization", "value": "Bearer {{trainerToken}}" }]
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/auth/change-password",
+            "header": [{ "key": "Authorization", "value": "Bearer {{trainerToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"currentPassword\": \"Trainer@123\",\n  \"newPassword\": \"Trainer@456\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📄 Invoices",
+      "item": [
+        {
+          "name": "1. [TRAINER] Create Invoice (Draft)",
+          "event": [{ "listen": "test", "script": { "exec": ["const r = pm.response.json(); if(r.data?.id) pm.collectionVariables.set('invoiceId', r.data.id);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/invoices",
+            "header": [{ "key": "Authorization", "value": "Bearer {{trainerToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientName\": \"TechCorp India Pvt Ltd\",\n  \"clientGstin\": \"27AABCT1332L1ZT\",\n  \"clientAddress\": \"BKC, Mumbai 400051\",\n  \"clientPan\": \"AAAPL1234C\",\n  \"serviceType\": \"online_training\",\n  \"trainingTopic\": \"Advanced Python & Machine Learning\",\n  \"serviceDescription\": \"10-session Python & ML training for 15 developers\",\n  \"trainingStartDate\": \"2024-01-15\",\n  \"trainingEndDate\": \"2024-01-30\",\n  \"numberOfSessions\": 10,\n  \"hoursPerSession\": 3,\n  \"ratePerHour\": 5000,\n  \"invoiceDate\": \"2024-01-31\",\n  \"dueDate\": \"2024-02-15\",\n  \"taxType\": \"GST\",\n  \"isInterState\": false,\n  \"applyTds\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "2. [TRAINER] Submit Invoice",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/invoices/{{invoiceId}}/submit",
+            "header": [{ "key": "Authorization", "value": "Bearer {{trainerToken}}" }]
+          }
+        },
+        {
+          "name": "3a. [ACCOUNTANT] Acknowledge Invoice",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/invoices/{{invoiceId}}/acknowledge",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accountantToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"accountantNotes\": \"Invoice received. Bank details verified.\"\n}" }
+          }
+        },
+        {
+          "name": "3b. [ACCOUNTANT] Request Revision",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/invoices/{{invoiceId}}/request-revision",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accountantToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"revisionNotes\": \"PAN number is missing from the invoice.\"\n}" }
+          }
+        },
+        {
+          "name": "3c. [ACCOUNTANT] Send Missing Details Note",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/invoices/{{invoiceId}}/missing-details",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accountantToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"notes\": \"Please attach the training attendance sheet and completion certificate.\"\n}" }
+          }
+        },
+        {
+          "name": "4. [MANAGER] Approve Invoice",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/invoices/{{invoiceId}}/approve",
+            "header": [{ "key": "Authorization", "value": "Bearer {{managerToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"managerNotes\": \"Approved as per training agreement dated 2024-01-01.\"\n}" }
+          }
+        },
+        {
+          "name": "4b. [MANAGER] Reject Invoice",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/invoices/{{invoiceId}}/reject",
+            "header": [{ "key": "Authorization", "value": "Bearer {{managerToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"reason\": \"Invoice amount exceeds the approved training budget.\"\n}" }
+          }
+        },
+        {
+          "name": "5. [ACCOUNTANT] Process Payment",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/invoices/{{invoiceId}}/process-payment",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accountantToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"paymentReference\": \"SBIN24012012345678\",\n  \"paymentDate\": \"2024-01-20\",\n  \"accountantNotes\": \"Paid via NEFT to SBI account\"\n}" }
+          }
+        },
+        {
+          "name": "List My Invoices (Trainer)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/invoices?page=1&limit=20", "host": ["{{baseUrl}}"], "path": ["invoices"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }] },
+            "header": [{ "key": "Authorization", "value": "Bearer {{trainerToken}}" }]
+          }
+        },
+        {
+          "name": "List All Invoices (Accountant - filter by status)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/invoices?status=submitted&page=1", "host": ["{{baseUrl}}"], "path": ["invoices"], "query": [{ "key": "status", "value": "submitted" }, { "key": "page", "value": "1" }] },
+            "header": [{ "key": "Authorization", "value": "Bearer {{accountantToken}}" }]
+          }
+        },
+        {
+          "name": "Get Invoice by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/invoices/{{invoiceId}}",
+            "header": [{ "key": "Authorization", "value": "Bearer {{trainerToken}}" }]
+          }
+        },
+        {
+          "name": "Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/invoices/dashboard",
+            "header": [{ "key": "Authorization", "value": "Bearer {{trainerToken}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "👤 Users",
+      "item": [
+        {
+          "name": "Update My Profile",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/users/profile",
+            "header": [{ "key": "Authorization", "value": "Bearer {{trainerToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"city\": \"Bangalore\",\n  \"state\": \"Karnataka\",\n  \"upiId\": \"ramesh@upi\"\n}" }
+          }
+        },
+        {
+          "name": "List All Trainers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users/trainers",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accountantToken}}" }]
+          }
+        },
+        {
+          "name": "[ADMIN] List All Users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }]
+          }
+        },
+        {
+          "name": "[ADMIN] Create Manager",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/users/create-manager",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"fullName\": \"Priya Sharma\",\n  \"email\": \"priya.manager@company.com\",\n  \"phone\": \"9876543220\",\n  \"password\": \"Manager@789\",\n  \"role\": \"manager\"\n}" }
+          }
+        },
+        {
+          "name": "[ADMIN] Toggle User Status",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/users/<user-id>/toggle-status",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔔 Notifications",
+      "item": [
+        {
+          "name": "Get My Notifications",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/notifications",
+            "header": [{ "key": "Authorization", "value": "Bearer {{trainerToken}}" }]
+          }
+        },
+        {
+          "name": "Mark All as Read",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/notifications/mark-all-read",
+            "header": [{ "key": "Authorization", "value": "Bearer {{trainerToken}}" }]
+          }
+        }
+      ]
+    }
+  ]
+}
